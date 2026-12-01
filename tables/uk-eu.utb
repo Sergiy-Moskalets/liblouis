@@ -99,6 +99,8 @@
 #  Latin letters can be typed as in uk.utb: dot 6 before a word gives
 #  lowercase Latin letters until the end of the word, dots 46 a capital
 #  Latin letter. This is needed for passwords, e-mail and web addresses.
+#  In such a word 345, 246 and 1256 give the German letters ä, ö and ü,
+#  as in uk.utb.
 # =====================================================================
 
 # Braille indicators:
@@ -275,6 +277,10 @@ noback punctuation \x00a1 235    # ¡ (Spanish, same as !)
 noback punctuation \x00bf 26     # ¿ (Spanish, same as ?)
 noback math \x00b7 3             # · multiplication dot; Catalan l·l
 sign \x2022 56-35                # • bullet
+noback sign \x25a0 56-35         # ■ black square, used as a list bullet
+noback sign \x25aa 56-35         # ▪ small black square (bullet)
+noback sign \x25cf 56-35         # ● black circle (bullet)
+noback sign \x25e6 56-35         # ◦ white bullet
 sign \x00a7 346                  # § section sign
 noback sign \x00b6 6-1234-345    # ¶ pilcrow
 noback sign \x00a9 126-14-345    # © = (c)
@@ -945,7 +951,7 @@ noback always \x042f\x0301 45-4-1246  # Я́
 #  Variable #1: 0 = Ukrainian letters, 1 = Latin word, 2 = capital Latin letter next.
 # =====================================================================
 
-attribute uklatin abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ.@-_/:'&
+attribute uklatin abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\x00e4\x00f6\x00fc\x00c4\x00d6\x00dc.@-_/:'&
 
 nofor context [@6] #1=1
 nofor context [@46] #1=2
@@ -1002,6 +1008,16 @@ nofor context #1=2@13456 "Y"#1=1
 nofor context #1=1@13456 "y"
 nofor context #1=2@1356 "Z"#1=1
 nofor context #1=1@1356 "z"
+
+# German umlauts in a Latin word, as in uk.utb: 345 = ä, 246 = ö, 1256 = ü.
+# These cells are shared by letters of several languages (345 is also æ,
+# 246 also ø and ś), so only the German letters can be typed this way.
+nofor context #1=2@345 "\x00c4"#1=1
+nofor context #1=1@345 "\x00e4"
+nofor context #1=2@246 "\x00d6"#1=1
+nofor context #1=1@246 "\x00f6"
+nofor context #1=2@1256 "\x00dc"#1=1
+nofor context #1=1@1256 "\x00fc"
 
 nofor context !#1=0[!%uklatin] *#1=0
 

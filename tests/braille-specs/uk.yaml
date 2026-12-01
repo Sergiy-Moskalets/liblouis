@@ -165,6 +165,9 @@ tests:
   # A plus that is not between two terms keeps its spacing
   - - "тел. +380, 18+ і C++"
     - "⠞⠑⠇⠲ ⠖⠼⠉⠓⠚⠂ ⠼⠁⠓⠖ ⠽ ⠘⠉⠖⠖"
+  # Black squares and circles used as list bullets are shown as a bullet
+  - - "■ пункт ▪ пункт ● пункт ◦ пункт"
+    - "⠰⠔ ⠏⠥⠝⠅⠞ ⠰⠔ ⠏⠥⠝⠅⠞ ⠰⠔ ⠏⠥⠝⠅⠞ ⠰⠔ ⠏⠥⠝⠅⠞"
 
 flags: {testmode: backward}
 tests:
@@ -259,6 +262,11 @@ tests:
     - "2 +3 =5"
   - - "⠦⠞⠁⠅⠴"
     - "«так»"
+  # In a Latin word (dot 6 or dots 46 before it) 345, 246 and 1256 give ä, ö and ü
+  - - "⠨⠍⠳⠇⠇⠑⠗ ⠨⠅⠪⠃⠑⠝⠓⠁⠧⠝ ⠨⠜⠗⠛⠑⠗"
+    - "Müller Köbenhavn Ärger"
+  - - "⠠⠍⠳⠇⠇⠑⠗⠲⠙⠑ ⠍⠳"
+    - "müller.de мю"
 
 # Tests for Russian based literary braille table
 
