@@ -281,6 +281,9 @@ noback sign \x25a0 56-35         # ■ black square, used as a list bullet
 noback sign \x25aa 56-35         # ▪ small black square (bullet)
 noback sign \x25cf 56-35         # ● black circle (bullet)
 noback sign \x25e6 56-35         # ◦ white bullet
+noback sign \x25a1 56-35         # □ white square (bullet)
+noback sign \x25ab 56-35         # ▫ small white square (bullet)
+noback sign \x25cb 56-35         # ○ white circle (bullet)
 sign \x00a7 346                  # § section sign
 noback sign \x00b6 6-1234-345    # ¶ pilcrow
 noback sign \x00a9 126-14-345    # © = (c)
@@ -946,12 +949,14 @@ noback always \x042f\x0301 45-4-1246  # Я́
 #  Needed for passwords, e-mail and web addresses, logins.
 #  Dot 6 before a word: the word is typed in small Latin letters.
 #  Dots 46 before a word: the word starts with a capital Latin letter.
-#  The Latin word ends at a space or at a sign other than a Latin letter
-#  or one of . @ - _ / : ' & (so a whole e-mail or web address needs one dot 6).
+#  The Latin word ends at a space or at a sign other than a letter, a digit
+#  or one of . @ - _ / : ' & (so a whole e-mail or web address needs one dot 6,
+#  also with digits in it). A cell without a Latin letter of its own inside
+#  the word gives its usual sign, and the rest of the word stays Latin.
 #  Variable #1: 0 = Ukrainian letters, 1 = Latin word, 2 = capital Latin letter next.
 # =====================================================================
 
-attribute uklatin abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\x00e4\x00f6\x00fc\x00c4\x00d6\x00dc.@-_/:'&
+attribute uklatin abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#\x00e4\x00f6\x00fc\x00c4\x00d6\x00dc\x0430\x0431\x0432\x0433\x0434\x0435\x0436\x0437\x0438\x0439\x043a\x043b\x043c\x043d\x043e\x043f\x0440\x0441\x0442\x0443\x0444\x0445\x0446\x0447\x0448\x0449\x044a\x044b\x044c\x044d\x044e\x044f\x0410\x0411\x0412\x0413\x0414\x0415\x0416\x0417\x0418\x0419\x041a\x041b\x041c\x041d\x041e\x041f\x0420\x0421\x0422\x0423\x0424\x0425\x0426\x0427\x0428\x0429\x042a\x042b\x042c\x042d\x042e\x042f\x0454\x0456\x0457\x0491\x0404\x0406\x0407\x0490.@-_/:'&
 
 nofor context [@6] #1=1
 nofor context [@46] #1=2
@@ -1019,7 +1024,11 @@ nofor context #1=1@246 "\x00f6"
 nofor context #1=2@1256 "\x00dc"#1=1
 nofor context #1=1@1256 "\x00fc"
 
-nofor context !#1=0[!%uklatin] *#1=0
+# The Latin word ends at a space, a letter, digit, punctuation or maths cell
+# that is not in uklatin. Cells that are only signs do not end it: the number
+# sign and the letter sign after a number (dot 5), so sergiy1975@gmail.com and
+# user12ab need one dot 6.
+nofor context !#1=0$sldDpmUu_[!%uklatin] *#1=0
 
 # =====================================================================
 #  CELLS WITHOUT A UKRAINIAN LETTER (back-translation only)

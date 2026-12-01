@@ -165,9 +165,11 @@ tests:
   # A plus that is not between two terms keeps its spacing
   - - "тел. +380, 18+ і C++"
     - "⠞⠑⠇⠲ ⠖⠼⠉⠓⠚⠂ ⠼⠁⠓⠖ ⠽ ⠘⠉⠖⠖"
-  # Black squares and circles used as list bullets are shown as a bullet
+  # Squares and circles used as list bullets are shown as a bullet
   - - "■ пункт ▪ пункт ● пункт ◦ пункт"
     - "⠰⠔ ⠏⠥⠝⠅⠞ ⠰⠔ ⠏⠥⠝⠅⠞ ⠰⠔ ⠏⠥⠝⠅⠞ ⠰⠔ ⠏⠥⠝⠅⠞"
+  - - "□ пункт ▫ пункт ○ пункт"
+    - "⠰⠔ ⠏⠥⠝⠅⠞ ⠰⠔ ⠏⠥⠝⠅⠞ ⠰⠔ ⠏⠥⠝⠅⠞"
 
 flags: {testmode: backward}
 tests:
@@ -267,6 +269,11 @@ tests:
     - "Müller Köbenhavn Ärger"
   - - "⠠⠍⠳⠇⠇⠑⠗⠲⠙⠑ ⠍⠳"
     - "müller.de мю"
+  # Digits, the number sign and other letters inside a Latin word do not end it
+  - - "⠠⠎⠑⠗⠛⠊⠽⠼⠁⠊⠛⠑⠩⠛⠍⠁⠊⠇⠲⠉⠕⠍ ⠠⠥⠎⠑⠗⠼⠁⠃⠐⠁⠃ ⠠⠛⠙⠁⠹⠎⠅"
+    - "sergiy1975@gmail.com user12ab gdaїsk"
+  - - "⠠⠁⠃⠼⠁⠃⠂ ⠃⠁ ⠠⠁⠔⠃"
+    - "ab12, ба a*б"
 
 # Tests for Russian based literary braille table
 
