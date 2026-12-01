@@ -290,6 +290,16 @@ noback sign \x00a9 126-14-345    # © = (c)
 noback sign \x00ae 126-1235-345  # ® = (r)
 noback sign \x2122 126-2345-134-345  # ™ = (tm)
 
+# Emoji with a usual text smiley are shown as that smiley, the way it is
+# shown when typed as text. Emoji above U+FFFF need 32-bit liblouis, so
+# only these are here. The emoji presentation selectors are ignored.
+noback sign \x263a 25-345            # ☺ = :)
+noback sign \x2639 25-126            # ☹ = :(
+noback sign \x2665 246-3456-14       # ♥ = <3
+noback sign \x2764 246-3456-14       # ❤ = <3
+noback correct "\xfe0f" ?
+noback correct "\xfe0e" ?
+
 # Currency
 noback sign \x20ac 4-15          # € euro
 noback sign \x00a3 4-123         # £ pound

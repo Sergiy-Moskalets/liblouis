@@ -170,6 +170,9 @@ tests:
     - "⠰⠔ ⠏⠥⠝⠅⠞ ⠰⠔ ⠏⠥⠝⠅⠞ ⠰⠔ ⠏⠥⠝⠅⠞ ⠰⠔ ⠏⠥⠝⠅⠞"
   - - "□ пункт ▫ пункт ○ пункт"
     - "⠰⠔ ⠏⠥⠝⠅⠞ ⠰⠔ ⠏⠥⠝⠅⠞ ⠰⠔ ⠏⠥⠝⠅⠞"
+  # Emoji with a usual text smiley are shown as that smiley
+  - - "Добре ☺ погано ☹️ люблю ❤️ ♥ :) :("
+    - "⠘⠙⠕⠃⠗⠑ ⠒⠜ ⠏⠕⠛⠁⠝⠕ ⠒⠣ ⠇⠳⠃⠇⠳ ⠪⠼⠉ ⠪⠼⠉ ⠒⠜ ⠒⠣"
 
 flags: {testmode: backward}
 tests:
