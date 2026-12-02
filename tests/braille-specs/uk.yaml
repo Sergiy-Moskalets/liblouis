@@ -282,6 +282,9 @@ tests:
     - "sergiy1975@gmail.com user12ab gdaїsk"
   - - "⠠⠁⠃⠼⠁⠃⠂ ⠃⠁ ⠠⠁⠔⠃"
     - "ab12, ба a*б"
+  # The capital sign 45 also works in a typed Latin word
+  - - "⠠⠘⠍⠁⠝⠞⠊⠎ ⠘⠠⠍⠁⠝⠞⠊⠎ ⠠⠘⠘⠥⠎⠃ ⠨⠨⠥⠎⠃ ⠠⠍⠁⠉⠘⠃⠕⠕⠅ ⠘⠘⠜⠎"
+    - "Mantis Mantis USB USB macBook ЄС"
 
 # Tests for Russian based literary braille table
 
