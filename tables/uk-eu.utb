@@ -768,6 +768,20 @@ noback correct $l["\x00b4"]$l "'"
 noback correct $l["`"]$l "'"
 noback correct "\x00b4" "`"
 noback correct "\x00ba" "\x00b0"
+
+# No space before a dash, a space after it (as in uk.utb and in the 2024
+# recommendations of the Ukrainian State Service on Medicines): слово — слово
+# becomes слово⠤ слово. A spaced hyphen between two numbers is a minus (5 - 3).
+noback correct $dD$s["-"$s]$dD "\x2212"
+# A straight quote right before such a dash closes the quotation; once the
+# space is gone it would no longer be at a word end, so make it a closing one.
+attribute ukstraightquote \x0022
+noback correct !$s[%ukstraightquote]$s"\x2014" "\x201d"
+noback correct !$s[%ukstraightquote]$s"\x2013"$s "\x201d"
+noback correct !$s[%ukstraightquote]$s"-"$s "\x201d"
+noback correct [$s]"\x2014" ?
+noback correct [$s]"\x2013"$s ?
+noback correct [$s]"-"$s ?
 noback sign \x2032 35                 # ′ prime (minutes, feet), as in uk.utb
 noback sign \x2033 35-35              # ″ double prime, as in uk.utb
 noback sign \x2020 235                # † (died in), shown as +
