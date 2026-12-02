@@ -759,8 +759,11 @@ noback correct "\x2018" "'"
 noback correct "\x2019" "'"
 
 # Signs often typed in place of others, so that they are not shown as codes:
-# ´ or ` between two letters is an apostrophe (п´ять, п`ять); ´ elsewhere is
-# shown like `; º is mostly a degree sign typed by mistake (27º тепла).
+# ´ after a vowel is the stress mark (за´мок, like за́мок); ´ or ` between two
+# other letters is an apostrophe (п´ять, п`ять); ´ elsewhere is shown like `;
+# º is mostly a degree sign typed by mistake (27º тепла).
+attribute ukstressvowel \x0430\x0435\x0454\x0438\x0456\x0457\x043e\x0443\x044e\x044f\x0410\x0415\x0404\x0418\x0406\x0407\x041e\x0423\x042e\x042f
+noback correct %ukstressvowel["\x00b4"] "\x0301"
 noback correct $l["\x00b4"]$l "'"
 noback correct $l["`"]$l "'"
 noback correct "\x00b4" "`"

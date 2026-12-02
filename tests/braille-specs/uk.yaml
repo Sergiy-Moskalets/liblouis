@@ -171,6 +171,8 @@ tests:
   - - "□ пункт ▫ пункт ○ пункт"
     - "⠰⠔ ⠏⠥⠝⠅⠞ ⠰⠔ ⠏⠥⠝⠅⠞ ⠰⠔ ⠏⠥⠝⠅⠞"
   # Signs typed in place of others are not shown as codes
+  - - "за´мок замо´к Мари´на м´ята"
+    - "⠵⠈⠁⠍⠕⠅ ⠵⠁⠍⠈⠕⠅ ⠘⠍⠁⠗⠈⠊⠝⠁ ⠍⠄⠫⠞⠁"
   - - "п´ять п`ять `code` 27º тепла 23° 27′ († 300) Вѣдомости"
     - "⠏⠄⠫⠞⠾ ⠏⠄⠫⠞⠾ ⠈⠉⠕⠙⠑⠈ ⠼⠃⠛⠨⠴ ⠞⠑⠏⠇⠁ ⠼⠃⠉⠨⠴ ⠼⠃⠛⠔ ⠣⠖ ⠼⠉⠚⠚⠜ ⠘⠺⠑⠌⠙⠕⠍⠕⠎⠞⠊"
   # Emoji with a usual text smiley are shown as that smiley
