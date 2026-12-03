@@ -101,8 +101,9 @@ tests:
     - "⠘⠱⠁⠍⠗⠥⠝⠂⠘⠻⠥⠯⠮⠂⠡⠊⠅⠅⠥⠇⠁⠞⠁⠂⠯⠑⠃⠃⠥⠻⠲"
   - - "Eĥoŝanĝo ĉiuĵaŭde."
     - "⠘⠑⠳⠕⠮⠁⠝⠻⠕ ⠩⠊⠥⠺⠁⠬⠙⠑⠲"
+  # Greek: dots 56 before a Greek word, 45-56 before a capital letter
   - - "Ξεσκεπάζω την ψυχοφθόρα βδελυγμία. Καλημέρα σας, Ελλάδα."
-    - "⠘⠭⠑⠎⠅⠑⠏⠈⠁⠵⠺ ⠞⠚⠝ ⠽⠥⠉⠕⠋⠓⠈⠕⠗⠁ ⠃⠙⠑⠇⠥⠛⠍⠈⠊⠁⠲ ⠘⠅⠁⠇⠚⠍⠈⠑⠗⠁ ⠎⠁⠎⠂⠘⠑⠇⠇⠈⠁⠙⠁⠲"
+    - "⠘⠰⠭⠑⠎⠅⠑⠏⠈⠁⠵⠺ ⠰⠞⠚⠝ ⠰⠽⠥⠉⠕⠋⠓⠈⠕⠗⠁ ⠰⠃⠙⠑⠇⠥⠛⠍⠈⠊⠁⠲ ⠘⠰⠅⠁⠇⠚⠍⠈⠑⠗⠁ ⠰⠎⠁⠎⠂⠘⠰⠑⠇⠇⠈⠁⠙⠁⠲"
   - - "Съешь же ещё этих мягких французских булок, да выпей чаю."
     - "⠘⠎⠷⠑⠱⠾ ⠚⠑ ⠑⠭⠡ ⠪⠞⠊⠓ ⠍⠫⠛⠅⠊⠓ ⠋⠗⠁⠝⠉⠥⠵⠎⠅⠊⠓ ⠃⠥⠇⠕⠅⠂⠙⠁ ⠺⠮⠏⠑⠯ ⠟⠁⠳⠲"
   - - "У Іўі худы жвавы чорт у зялёнай камізэльцы пабег пад’есці фаршу з юшкай."
@@ -188,6 +189,32 @@ tests:
     - "⠐⠣⠞⠁⠅⠐⠜ ⠘⠁ ⠶⠐⠣⠼⠁⠂ ⠼⠃⠂ ⠼⠉⠐⠜⠂⠗⠽⠺⠝⠫ ⠐⠣⠊⠐⠜⠂⠐⠣⠼⠚⠐⠜ ⠵ ⠐⠣⠼⠁⠐⠜"
   - - "{x} öxo, a } b, a > b"
     - "⠐⠣⠭⠐⠜ ⠪⠭⠕⠂⠁ ⠐⠜ ⠃⠂⠁ ⠕ ⠃"
+  # A Latin or Ukrainian letter right after a Greek one has dot 5 before it
+  - - "кут α, sin β, 2πr, S=πR², Ω і ΔT, α+β=γ, 5 Ом"
+    - "⠅⠥⠞ ⠰⠁⠂⠎⠊⠝ ⠰⠃⠂⠼⠃⠰⠏⠐⠗⠂⠘⠎ ⠶⠰⠏⠐⠘⠗⠌⠆⠂⠘⠰⠺ ⠽ ⠘⠰⠙⠐⠘⠞⠂⠰⠁ ⠖⠰⠃ ⠶⠰⠛⠂⠼⠑ ⠘⠕⠍"
+  # Roman numerals: dots 46 and small Latin letters, also when typed with the
+  # Cyrillic look-alike letters; a single I, V, X after a Ukrainian word or
+  # joined to another numeral
+  - - "У XX ст., XIX століття, Людовик XIV і Петро I."
+    - "⠘⠥ ⠨⠭⠭ ⠎⠞⠲⠂⠨⠭⠊⠭ ⠎⠞⠕⠇⠽⠞⠞⠫⠂⠘⠇⠳⠙⠕⠺⠊⠅ ⠨⠭⠊⠧ ⠽ ⠘⠏⠑⠞⠗⠕ ⠨⠊⠲"
+  - - "школи I-III ступенів, IX—X ст., розділ V, ХІХ і ХХ ст."
+    - "⠱⠅⠕⠇⠊ ⠨⠊⠤⠨⠊⠊⠊ ⠎⠞⠥⠏⠑⠝⠽⠺⠂⠨⠊⠭⠤⠨⠭ ⠎⠞⠲⠂⠗⠕⠵⠙⠽⠇ ⠨⠧⠂⠨⠭⠊⠭ ⠽ ⠨⠭⠭ ⠎⠞⠲"
+  # Other capital Latin words and single letters keep the capital sign 45
+  - - "USB, CD, DVD, XL, вітамін C, I love you, пісня I Will Survive, X-промені"
+    - "⠘⠘⠥⠎⠃⠂⠘⠘⠉⠙⠂⠘⠘⠙⠧⠙⠂⠘⠘⠭⠇⠂⠺⠽⠞⠁⠍⠽⠝ ⠘⠉⠂⠘⠊ ⠇⠕⠧⠑ ⠽⠕⠥⠂⠏⠽⠎⠝⠫ ⠘⠊ ⠘⠺⠊⠇⠇ ⠘⠎⠥⠗⠧⠊⠧⠑⠂⠘⠭⠤⠏⠗⠕⠍⠑⠝⠽"
+  # Italic, bold and underlined text: dots 456 before it and after it
+  - - "це слово тут, два слова тут"
+    - "⠉⠑ ⠸⠎⠇⠕⠺⠕⠸ ⠞⠥⠞⠂⠸⠙⠺⠁ ⠎⠇⠕⠺⠁⠸ ⠞⠥⠞"
+    - typeform:
+        italic: "   +++++      +++++++++    "
+  - - "сама назва «Кобзар» жирним"
+    - "⠎⠁⠍⠁ ⠝⠁⠵⠺⠁ ⠦⠸⠘⠅⠕⠃⠵⠁⠗⠸⠴ ⠚⠊⠗⠝⠊⠍"
+    - typeform:
+        bold: "            ++++++        "
+  - - "підкреслене слово і XX ст."
+    - "⠸⠏⠽⠙⠅⠗⠑⠎⠇⠑⠝⠑⠸ ⠎⠇⠕⠺⠕ ⠽ ⠸⠨⠭⠭ ⠎⠞⠲⠸"
+    - typeform:
+        underline: "+++++++++++         ++++++"
 
 flags: {testmode: backward}
 tests:
@@ -298,6 +325,14 @@ tests:
   # Curly brackets are typed as they are read: 5-126 and 5-345
   - - "⠐⠣⠞⠁⠅⠐⠜ ⠐⠣⠼⠁⠂ ⠼⠃⠐⠜ ⠍⠕⠜⠐⠜ ⠼⠑⠐⠁"
     - "{так} {1, 2} моє} 5а"
+  # In a Latin word 2346 and 16 give ß and å; a word that begins with a small
+  # å is typed with dot 6 twice (6-16 is the backslash); outside a Latin
+  # word 16 still gives the Ukrainian equivalent of ё
+  - - "⠠⠎⠞⠗⠁⠮⠑ ⠨⠛⠪⠞⠑⠃⠕⠗⠛ ⠠⠏⠡ ⠨⠡⠇⠁⠝⠙ ⠠⠠⠡⠗ ⠇⠡⠝"
+    - "straße Göteborg på Åland år льон"
+  # A Roman numeral is typed as a capital Latin word (46-46)
+  - - "⠨⠨⠭⠭ ⠎⠞⠲ ⠨⠨⠭⠊⠭"
+    - "XX ст. XIX"
 
 # Tests for Russian based literary braille table
 
