@@ -183,6 +183,11 @@ tests:
   # Emoji with a usual text smiley are shown as that smiley
   - - "Добре ☺ погано ☹️ люблю ❤️ ♥ :) :("
     - "⠘⠙⠕⠃⠗⠑ ⠒⠜ ⠏⠕⠛⠁⠝⠕ ⠒⠣ ⠇⠳⠃⠇⠳ ⠪⠼⠉ ⠪⠼⠉ ⠒⠜ ⠒⠣"
+  # Curly brackets: dot 5 and the round bracket, unlike > and the letters о, ö
+  - - "{так} A = {1, 2, 3}, рівня {i}, {0} з {1}"
+    - "⠐⠣⠞⠁⠅⠐⠜ ⠘⠁ ⠶⠐⠣⠼⠁⠂ ⠼⠃⠂ ⠼⠉⠐⠜⠂⠗⠽⠺⠝⠫ ⠐⠣⠊⠐⠜⠂⠐⠣⠼⠚⠐⠜ ⠵ ⠐⠣⠼⠁⠐⠜"
+  - - "{x} öxo, a } b, a > b"
+    - "⠐⠣⠭⠐⠜ ⠪⠭⠕⠂⠁ ⠐⠜ ⠃⠂⠁ ⠕ ⠃"
 
 flags: {testmode: backward}
 tests:
@@ -290,6 +295,9 @@ tests:
   # The capital sign 45 also works in a typed Latin word
   - - "⠠⠘⠍⠁⠝⠞⠊⠎ ⠘⠠⠍⠁⠝⠞⠊⠎ ⠠⠘⠘⠥⠎⠃ ⠨⠨⠥⠎⠃ ⠠⠍⠁⠉⠘⠃⠕⠕⠅ ⠘⠘⠜⠎"
     - "Mantis Mantis USB USB macBook ЄС"
+  # Curly brackets are typed as they are read: 5-126 and 5-345
+  - - "⠐⠣⠞⠁⠅⠐⠜ ⠐⠣⠼⠁⠂ ⠼⠃⠐⠜ ⠍⠕⠜⠐⠜ ⠼⠑⠐⠁"
+    - "{так} {1, 2} моє} 5а"
 
 # Tests for Russian based literary braille table
 

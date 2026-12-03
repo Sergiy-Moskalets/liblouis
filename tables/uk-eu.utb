@@ -90,6 +90,12 @@
 #    sign such as % ° ! ? . » or another bracket. After a Ukrainian letter
 #    it stays 'є', so there ')' is typed as 6-345. 6-345 always gives ')',
 #    6-126 always '(' and 6-34 always '/'.
+#  - Curly brackets are dot 5 followed by the round bracket: 5-126 and
+#    5-345, for reading and for typing alike (as in the first Ukrainian
+#    table of 2018, which used 46-126 / 46-345, and as Duxbury writes
+#    them). The single cells 246 and 135 of the Russian table are also
+#    'less than' and 'greater than' and the letters ö and о, so {так}
+#    could not be told from other text and was not typed back.
 #  Details: section MATHS SIGNS AND CLOSING PARENTHESIS below.
 #
 #  ASYMMETRIC BACK-TRANSLATION (The Perkins Priority Rule):
@@ -246,12 +252,10 @@ nofor punctuation ] 6-23456      # 93
 sign ^ 56-26                     # 94 circumflex accent
 sign _ 456                       # 95 underscore
 sign ` 4                         # 96 grave accent
-noback punctuation { 246         # 123
-nofor punctuation { 4-246        # 123
+punctuation { 5-126              # 123 curly bracket: dot 5 + round bracket
 noback sign | 456                # 124
 nofor sign | 6-456               # 124
-noback punctuation } 135         # 125
-nofor punctuation } 4-135        # 125
+punctuation } 5-345              # 125
 noback sign ~ 26                 # 126 tilde
 
 # Quotation marks, dashes, typography
@@ -1163,6 +1167,9 @@ nofor pass2 @123456 ?
 # 34 typed last (slash or upper index sign), and number sign + zero typed
 # last right after a digit (the beginning of the percent sign).
 nofor pass2 [@34]~ ?
+# Dot 5 typed last waits for the next cell: it begins a curly bracket
+# (5-126, 5-345) or separates a number from a letter.
+nofor pass2 [@5]~ ?
 nofor pass2 @1[@3456-245]~ ?
 nofor pass2 @12[@3456-245]~ ?
 nofor pass2 @14[@3456-245]~ ?
